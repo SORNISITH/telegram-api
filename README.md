@@ -1,5 +1,7 @@
 # telegram-api: One Telegram bot for the whole app
 
+**[Example](https://sornisith.github.io/example/telegram-api)**
+
 Receives and sends messages of one Telegram bot. Login by phone and alerts can use the same bot. With a database many servers can run: one listens, another one takes over.
 
 ## Configuration
