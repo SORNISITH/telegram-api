@@ -14,6 +14,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	telegramapi "github.com/SORNISITH/telegram-api"
 	themeui "github.com/SORNISITH/theme-ui"
@@ -54,6 +55,9 @@ func main() {
 				}
 			}
 			mu.Unlock()
+			if len(pending) == 0 {
+				time.Sleep(300 * time.Millisecond) // like Telegram, which waits for news
+			}
 			_ = json.NewEncoder(w).Encode(gin.H{"ok": true, "result": pending})
 		case "sendMessage":
 			var in gin.H
